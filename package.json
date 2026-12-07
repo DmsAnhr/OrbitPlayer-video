@@ -1,0 +1,33 @@
+{
+  "name": "orbit-player",
+  "productName": "Orbit Player",
+  "version": "1.0.0",
+  "description": "Video player pribadi untuk folder Movies di macOS",
+  "main": "main.js",
+  "author": "Dimas",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "build": "./build-mac.sh"
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.kawankreatif.orbitplayer",
+    "productName": "Orbit Player",
+    "directories": { "output": "dist", "buildResources": "build" },
+    "files": ["main.js", "preload.js", "renderer/**/*", "package.json"],
+    "mac": {
+      "category": "public.app-category.video",
+      "icon": "build/icon.png",
+      "identity": null,
+      "target": [{ "target": "dir" }],
+      "extendInfo": {
+        "NSMoviesFolderUsageDescription": "Orbit Player menampilkan dan memutar video di folder Movies kamu."
+      }
+    }
+  }
+}

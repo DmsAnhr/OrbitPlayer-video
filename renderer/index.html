@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; img-src 'self' data:; media-src file: 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'">
+  <title>Orbit Player</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ PUSTAKA ============ -->
+<div id="library" class="view">
+  <aside id="sidebar">
+    <div class="side-drag"></div>
+    <div class="side-label">Pustaka</div>
+    <nav id="tree" aria-label="Folder"></nav>
+  </aside>
+
+  <main id="main">
+    <header id="toolbar">
+      <div class="tb-nav">
+        <button id="btn-back" class="icon-btn" title="Kembali" tabindex="-1"></button>
+        <button id="btn-fwd" class="icon-btn" title="Maju" tabindex="-1"></button>
+      </div>
+      <div class="tb-title">
+        <h1 id="folder-title">Movies</h1>
+        <span id="folder-sub"></span>
+      </div>
+      <div class="tb-actions">
+        <label class="select-wrap" title="Urutkan">
+          <select id="sort">
+            <option value="name">Nama</option>
+            <option value="date">Terbaru</option>
+            <option value="size">Ukuran</option>
+          </select>
+        </label>
+        <button id="btn-hidden" class="pill-btn" title="Tampilkan / sembunyikan folder tersembunyi (⇧⌘.)" tabindex="-1">
+          <span class="ic"></span><span class="lbl">Tersembunyi</span>
+        </button>
+        <label class="search">
+          <span class="ic" id="ic-search"></span>
+          <input id="search" type="text" placeholder="Cari" spellcheck="false" autocomplete="off">
+        </label>
+      </div>
+    </header>
+    <div id="scroll"><div id="content"></div></div>
+  </main>
+</div>
+
+<!-- ============ PLAYER ============ -->
+<div id="player" class="view" hidden>
+  <video id="video" preload="auto"></video>
+
+  <div id="p-top" class="p-top">
+    <button id="p-back" class="glass-btn" tabindex="-1"><span class="ic"></span><span>Pustaka</span></button>
+  </div>
+
+  <div id="hud" class="hud"></div>
+
+  <div id="p-error" class="p-error" hidden>
+    <div class="err-card">
+      <div class="err-ic"></div>
+      <h2>Video tidak bisa diputar di sini</h2>
+      <p id="err-msg">Format atau codec video ini belum didukung oleh pemutar.</p>
+      <div class="err-actions">
+        <button id="err-open" class="btn-primary" tabindex="-1">Buka dengan app lain</button>
+        <button id="err-reveal" class="btn-secondary" tabindex="-1">Tampilkan di Finder</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="p-bar" class="p-bar">
+    <div class="seek-row">
+      <div id="seek" class="seek">
+        <div class="seek-track"><div id="seek-buf" class="seek-buf"></div><div id="seek-fill" class="seek-fill"></div></div>
+        <div id="seek-knob" class="seek-knob"></div>
+        <div id="seek-tip" class="seek-tip">0:00</div>
+      </div>
+      <span id="t-dur" class="time" title="Sisa durasi">0:00</span>
+      <span id="t-cur" hidden>0:00</span>
+    </div>
+    <div class="ctrl-row">
+      <div id="p-title" class="p-title"></div>
+      <div class="side left">
+        <button id="b-play" class="ctrl big" title="Putar / Jeda (Spasi)" tabindex="-1"></button>
+        <button id="b-back" class="ctrl" title="Mundur 5 detik (←)" tabindex="-1"></button>
+        <button id="b-fwd" class="ctrl" title="Maju 5 detik (→)" tabindex="-1"></button>
+        <div class="vol-wrap">
+          <button id="b-mute" class="ctrl" title="Bisukan (M)" tabindex="-1"></button>
+          <div id="vol" class="vol" title="Volume (↑ ↓)">
+            <div class="vol-track"><div id="vol-fill" class="vol-fill"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="side right">
+        <button id="b-prev" class="ctrl" title="Video sebelumnya (P)" tabindex="-1"></button>
+        <button id="b-next" class="ctrl" title="Video berikutnya (N)" tabindex="-1"></button>
+        <button id="b-speed" class="ctrl txt" title="Kecepatan ( [ dan ] )" tabindex="-1">1×</button>
+        <button id="b-fs" class="ctrl" title="Layar penuh (F)" tabindex="-1"></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
